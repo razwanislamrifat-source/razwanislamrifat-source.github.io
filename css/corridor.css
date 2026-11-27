@@ -1,0 +1,356 @@
+/* The project hall continues the house's high-contrast ink, paper, and print texture. */
+.project-corridor {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3rem) 3rem;
+  overflow: hidden;
+  color: #fff;
+  background-color: #101010;
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 3.2rem, rgba(255, 255, 255, 0.035) 3.25rem 3.3rem),
+    linear-gradient(180deg, #181818 0%, #111 70%, #050505 70%, #080808 100%);
+}
+
+.corridor-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.25rem 2rem;
+  width: min(100%, 1120px);
+  margin: 0 auto 1.4rem;
+}
+
+.corridor-heading__copy h2 {
+  margin: 0.15rem 0 0.3rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+}
+
+.corridor-heading__copy > p:last-child {
+  max-width: 43rem;
+  margin: 0;
+  color: #d0d0d0;
+}
+
+.project-corridor .eyebrow {
+  color: #c3c3c3;
+}
+
+.floor-map {
+  min-width: 15rem;
+  padding: 0.75rem;
+  border: 1px solid #8b8b8b;
+  background: #080808;
+}
+
+.floor-map__label {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #d0d0d0;
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.floor-map ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0.25rem 0 0;
+  list-style: none;
+}
+
+.floor-map ol::before {
+  position: absolute;
+  top: 0.88rem;
+  right: 0.7rem;
+  left: 0.7rem;
+  border-top: 2px solid #777;
+  content: "";
+}
+
+.floor-map li {
+  position: relative;
+  z-index: 1;
+}
+
+.floor-map__room {
+  width: 2rem;
+  min-height: 2.3rem;
+  padding: 0.2rem;
+  border: 1px solid #aaa;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.floor-map__room:hover,
+.floor-map__room[aria-current="location"] {
+  border-color: #fff;
+  background: #fff;
+  color: #111;
+}
+
+.floor-map__number {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.corridor-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: min(100%, 1120px);
+  margin: 0 auto 0.65rem;
+}
+
+.corridor-arrow {
+  min-height: 2.65rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #aaa;
+  background: #080808;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.corridor-arrow:hover:not(:disabled) {
+  background: #fff;
+  color: #111;
+}
+
+.corridor-arrow:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.room-status {
+  margin: 0;
+  color: #ddd;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.corridor-track {
+  --room-width: min(78vw, 25rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  width: min(100%, 1120px);
+  min-height: 27rem;
+  margin-inline: auto;
+  padding: 1.5rem 0 2.15rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #aaa #222;
+  scrollbar-width: thin;
+  touch-action: pan-x pan-y;
+}
+
+.corridor-track::before,
+.corridor-track::after {
+  flex: 0 0 calc((100% - var(--room-width)) / 2);
+  content: "";
+}
+
+.corridor-track:focus-visible {
+  outline-color: #fff;
+  outline-offset: 5px;
+}
+
+.corridor-stop {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--room-width);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 22rem;
+  padding: 1.25rem 0.75rem 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.corridor-stop::after {
+  position: absolute;
+  z-index: 0;
+  right: -2rem;
+  bottom: 4.65rem;
+  left: -2rem;
+  border-top: 4px solid #d4d4d4;
+  box-shadow: 0 4px 0 #555;
+  content: "";
+}
+
+.door-scene {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 17rem;
+  place-items: end center;
+}
+
+.door-surround {
+  position: relative;
+  width: min(70%, 15rem);
+  height: 100%;
+  padding: 0.5rem;
+  border: 5px solid #dedede;
+  border-bottom: 0;
+  background: #252525;
+  box-shadow: 0 0 0 2px #090909, 7px 0 0 rgba(0, 0, 0, 0.4);
+}
+
+.door-leaf {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 3px solid #aaa;
+  background: repeating-linear-gradient(0deg, #333 0 1px, #2a2a2a 1px 5px);
+  box-shadow: inset 0 0 0 5px #171717;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.door-leaf::before,
+.door-leaf::after {
+  position: absolute;
+  right: 14%;
+  left: 14%;
+  height: 27%;
+  border: 2px solid #8c8c8c;
+  content: "";
+}
+
+.door-leaf::before { top: 10%; }
+.door-leaf::after { bottom: 10%; }
+
+.door-number {
+  color: #f5f5f5;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 6px #000;
+}
+
+.door-handle {
+  position: absolute;
+  top: 54%;
+  right: 9%;
+  width: 0.55rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eee;
+  box-shadow: 0 0 0 2px #111;
+}
+
+.room-plaque {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 24rem);
+  min-height: 4.35rem;
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid #111;
+  background: #e8e8e8;
+  color: #111;
+  text-align: center;
+  box-shadow: 0 2px 0 #fff, 0 5px 0 #080808;
+}
+
+.room-number {
+  margin: 0;
+  color: #555;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.room-title {
+  margin: 0.08rem 0 0;
+  font-family: var(--sans);
+  font-size: clamp(0.75rem, 2vw, 0.96rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.corridor-stop.is-current .door-leaf {
+  border-color: #fff;
+  background-color: #414141;
+}
+
+.corridor-stop.is-current .room-plaque {
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 4px 18px rgba(255, 255, 255, 0.24);
+}
+
+.corridor-hint {
+  width: min(100%, 1120px);
+  margin: 0.6rem auto 0;
+  color: #c7c7c7;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .corridor-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .floor-map {
+    min-width: 0;
+    width: min(100%, 23rem);
+  }
+
+  .corridor-track {
+    --room-width: min(78vw, 22rem);
+    min-height: 24rem;
+  }
+
+  .corridor-stop {
+    min-height: 20rem;
+  }
+
+  .door-scene {
+    height: 15rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .corridor-controls {
+    gap: 0.4rem;
+  }
+
+  .corridor-arrow {
+    min-height: 2.75rem;
+    padding-inline: 0.55rem;
+    font-size: 0.82rem;
+  }
+
+  .room-status {
+    max-width: 7.5rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corridor-track {
+    scroll-behavior: auto;
+  }
+
+  .door-leaf {
+    transition: none;
+  }
+}

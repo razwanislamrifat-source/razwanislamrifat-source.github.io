@@ -4,7 +4,7 @@
 - [x] Show a full-screen black-and-white textured house with a short title, “Razwan's house,” and the one-line tagline, “Walk in to see what I've built.”
 - [x] Draw the pitched roof, chimney, windows, brick or siding texture, path to the door, and clearly visible front door as inline SVG so it stays sharp at every size and can be animated.
 - [x] Make the front door clickable and keyboard reachable as a real `<a>` or `<button>`. Add a subtle interaction hint animation (door handle glow or door opens a crack).
-- [ ] Include a small visible “Skip to projects” link that jumps straight to the corridor.
+- [x] Include a small visible “Skip to projects” link that jumps straight to the corridor.
 
 ## Phase 2 — Lobby introduction
 - [x] Clicking the door plays a transition (the door swings open, the view zooms in, then fades into the lobby).
@@ -14,11 +14,11 @@
 - [x] Include a mailbox- or noticeboard-styled contact area with GitHub `https://github.com/razwanislamrifat-source`, LinkedIn and email clearly marked as TODO placeholders, and a “Walk down the corridor” button.
 
 ## Phase 3 — Corridor and project data
-- [ ] Show a long single-floor corridor as a horizontal strip. On desktop visitors scroll sideways or use arrow keys; on mobile they swipe.
-- [ ] Use CSS scroll-snap so each door snaps into the center.
-- [ ] Build a door and plaque from project data for each of six repositories, with project name and room number (for example, “Room 1”).
-- [ ] Add a simple top-down mini floor plan in a corner that highlights the current room and lets visitors jump to any room.
-- [ ] Store all content in one `js/data.js` file and build the corridor and rooms by looping over that data. The repository base URL is `https://github.com/razwanislamrifat-source/`.
+- [x] Show a long single-floor corridor as a horizontal strip. On desktop visitors scroll sideways or use arrow keys; on mobile they swipe.
+- [x] Use CSS scroll-snap so each door snaps into the center.
+- [x] Build a door and plaque from project data for each of six repositories, with project name and room number (for example, “Room 1”).
+- [x] Add a simple top-down mini floor plan in a corner that highlights the current room and lets visitors jump to any room.
+- [x] Store all content in one `js/data.js` file and build the corridor and rooms by looping over that data. The repository base URL is `https://github.com/razwanislamrifat-source/`.
 
 ## Phase 4 — Rooms and transitions
 - [ ] Clicking a door opens that room with a door-swing transition and a room panel.

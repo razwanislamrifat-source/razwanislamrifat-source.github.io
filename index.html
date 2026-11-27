@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/house.css">
   <link rel="stylesheet" href="css/lobby.css">
+  <link rel="stylesheet" href="css/corridor.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/corridor.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -190,11 +193,27 @@
       </nav>
     </section>
 
-    <!-- Phase 3 replaces this temporary destination with the real project corridor. -->
-    <section id="projects" class="projects-coming" aria-labelledby="projects-title">
-      <p class="eyebrow">Next stop</p>
-      <h2 id="projects-title">The corridor is on its way.</h2>
-      <p>The project rooms will appear here as the walkthrough takes shape.</p>
+    <section id="projects" class="project-corridor" aria-labelledby="projects-title">
+      <header class="corridor-heading">
+        <div class="corridor-heading__copy">
+          <p class="eyebrow">Project wing · single floor</p>
+          <h2 id="projects-title">The project corridor</h2>
+          <p id="corridorInstructions">Six project rooms, one hallway. Browse the doors, with a mini floor plan to help you jump around.</p>
+        </div>
+        <nav class="floor-map" aria-label="Jump to a project room">
+          <span class="floor-map__label">Floor plan</span>
+          <ol id="floorMap"></ol>
+        </nav>
+      </header>
+
+      <div class="corridor-controls" aria-label="Corridor controls">
+        <button class="corridor-arrow" id="previousRoom" type="button" aria-label="Previous room">← Previous</button>
+        <p class="room-status" id="roomStatus" aria-live="polite"></p>
+        <button class="corridor-arrow" id="nextRoom" type="button" aria-label="Next room">Next →</button>
+      </div>
+
+      <div id="corridorTrack" class="corridor-track" role="list" tabindex="0" aria-label="Six project room doors. Use the left and right arrow keys, scroll horizontally, or swipe on a phone." aria-describedby="corridorHint"></div>
+      <p class="corridor-hint" id="corridorHint">Scroll sideways or use ← / → on desktop; swipe across the doors on your phone. The floor plan jumps to any room.</p>
     </section>
   </main>
 </body>
