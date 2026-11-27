@@ -18,12 +18,16 @@
       <feColorMatrix type="saturate" values="0"/>
       <feComponentTransfer><feFuncA type="table" tableValues="0 .14"/></feComponentTransfer>
     </filter>
-  </defs>
-  <rect width="760" height="600" fill="#f7f7f4"/>
-  <!-- The walkway is behind the house and widens toward the visitor. -->
-  <path d="M344 493h72l84 107H260z" fill="#fff" stroke="#111" stroke-width="5"/>
-  <path d="m337 516 86 0m-103 24h120m-139 25h158m-177 25h196" fill="none" stroke="#777" stroke-width="2"/>
-  <path d="M64 500H696" fill="none" stroke="#111" stroke-width="5"/>
+    <filter id="white-glow" x="-120%" y="-120%" width="340%" height="340%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft-light"/>
+      <feFlood flood-color="#fff" flood-opacity=".95" result="white-light"/>
+    <feComposite in="white-light" in2="soft-light" operator="in" result="bloom"/>
+    <feMerge><feMergeNode in="bloom"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<path d="M344 493h72l84 107H260z" fill="#fff" stroke="#111" stroke-width="5"/>
+<path d="m337 516 86 0m-103 24h120m-139 25h158m-177 25h196" fill="none" stroke="#777" stroke-width="2"/>
+<path d="M64 500H696" fill="none" stroke="#111" stroke-width="5"/>
   <path d="M510 104h64v128h-64z" fill="#fff" stroke="#111" stroke-width="8"/>
   <path d="M510 122h64v105h-64z" fill="url(#brick-lines)"/>
   <path d="M500 101h84v18h-84z" fill="#fff" stroke="#111" stroke-width="7"/>
@@ -31,9 +35,9 @@
   <path d="M137 231h486v260H137z" fill="url(#wall-siding)"/>
   <path d="M119 491h522v17H119z" fill="#fff" stroke="#111" stroke-width="7"/>
   <path d="M136 510h488m-470 9h452" fill="none" stroke="#555" stroke-width="2"/>
-  <g stroke="#111" stroke-width="7">
-    <rect x="174" y="292" width="112" height="102" fill="#fff"/>
-    <rect x="474" y="292" width="112" height="102" fill="#fff"/>
+  <g class="house-windows" stroke="#111" stroke-width="7">
+    <rect class="window-pane" x="174" y="292" width="112" height="102" fill="#fff"/>
+    <rect class="window-pane" x="474" y="292" width="112" height="102" fill="#fff"/>
   </g>
   <g fill="none" stroke="#111" stroke-width="5">
     <path d="M230 296v94M178 343h104M530 296v94M478 343h104"/>
@@ -50,5 +54,6 @@
   <path d="M73 232h614" fill="none" stroke="#111" stroke-width="12"/>
   <path d="m380 83 0 143" fill="none" stroke="#111" stroke-width="4"/>
   <path d="M94 217 380 75l286 142" fill="none" stroke="#777" stroke-width="2"/>
-  <rect width="760" height="600" filter="url(#ink-grain)" opacity=".55" pointer-events="none"/>
+  <path class="roof-glint" d="M85 229 380 72 675 229" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="92 700" filter="url(#white-glow)"/>
+  <rect x="128" y="222" width="504" height="278" filter="url(#ink-grain)" opacity=".55" pointer-events="none"/>
 </svg>

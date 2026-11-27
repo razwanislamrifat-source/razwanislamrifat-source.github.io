@@ -1,0 +1,181 @@
+/* The landing uses monochrome stage lighting: ink stays sharp while the house carries the glow. */
+.landing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--white);
+  background-color: #080808;
+  background-image:
+    radial-gradient(ellipse at 50% 55%, rgba(190, 190, 190, 0.2) 0%, rgba(60, 60, 60, 0.12) 34%, transparent 64%),
+    linear-gradient(180deg, #050505 0%, #151515 58%, #070707 100%);
+}
+
+/* A broad, low-contrast pool of light breathes behind the illustration. */
+.landing::before {
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+  background: radial-gradient(ellipse at 50% 53%, rgba(255, 255, 255, 0.12), transparent 46%);
+  content: "";
+  animation: room-light-breathe 5.8s ease-in-out infinite;
+}
+
+.landing-copy,
+.landing-actions {
+  position: relative;
+  z-index: 4;
+}
+
+.landing-copy .eyebrow,
+.landing-copy .tagline,
+.door-hint {
+  color: #e6e6e6;
+}
+
+.landing h1 {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.34), 0 0 30px rgba(210, 210, 210, 0.2);
+  animation: title-ink-glow 4.8s ease-in-out infinite;
+}
+
+.skip-projects {
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.22);
+}
+
+.house-frame {
+  z-index: 1;
+  isolation: isolate;
+  animation: house-hover 5.2s ease-in-out infinite;
+}
+
+/* A soft shader-style halo follows the scene instead of a rectangular image box. */
+.house-frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: 11% 2% 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.46) 0%, rgba(200, 200, 200, 0.2) 34%, transparent 70%);
+  filter: blur(27px);
+  content: "";
+  animation: house-aura 4.4s ease-in-out infinite;
+}
+
+/* A reflected light beam moves across the facade; pointer events pass through it. */
+.house-frame::after {
+  position: absolute;
+  z-index: 2;
+  top: 9%;
+  bottom: 8%;
+  left: -58%;
+  width: 54%;
+  background: linear-gradient(108deg, transparent 2%, rgba(255, 255, 255, 0.03) 26%, rgba(255, 255, 255, 0.29) 52%, rgba(255, 255, 255, 0.04) 72%, transparent 100%);
+  content: "";
+  pointer-events: none;
+  transform: skewX(-12deg);
+  animation: facade-light-sweep 8.5s ease-in-out 0.7s infinite;
+}
+
+.house-art {
+  position: relative;
+  z-index: 0;
+}
+
+.front-door {
+  z-index: 3;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+}
+
+.door-knob {
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.82);
+  animation: handle-beacon 2.8s ease-in-out infinite;
+}
+
+.roof-glint {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 92 700;
+  stroke-dashoffset: 792;
+  filter: url(#white-glow);
+  animation: roof-glint-travel 6.4s linear infinite;
+}
+
+.window-pane {
+  fill: #9a9a9a;
+  opacity: 0.72;
+  animation: window-lamp 4.8s ease-in-out infinite;
+}
+
+.window-pane:nth-of-type(2) {
+  animation-delay: 1.15s;
+}
+
+@keyframes room-light-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes house-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes house-aura {
+  0%, 100% { opacity: 0.46; transform: scale(0.92); }
+  50% { opacity: 0.95; transform: scale(1.08); }
+}
+
+@keyframes facade-light-sweep {
+  0%, 12% { left: -58%; opacity: 0; }
+  22% { opacity: 1; }
+  68% { left: 112%; opacity: 0.8; }
+  78%, 100% { left: 112%; opacity: 0; }
+}
+
+@keyframes title-ink-glow {
+  0%, 100% { text-shadow: 0 0 8px rgba(255, 255, 255, 0.24), 0 0 22px rgba(210, 210, 210, 0.12); }
+  50% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.58), 0 0 36px rgba(225, 225, 225, 0.32); }
+}
+
+@keyframes handle-beacon {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.54); }
+  50% { box-shadow: 0 0 10px 4px rgba(255, 255, 255, 0.95); }
+}
+
+@keyframes roof-glint-travel {
+  0% { stroke-dashoffset: 792; opacity: 0; }
+  9% { opacity: 1; }
+  82% { stroke-dashoffset: 0; opacity: 0.9; }
+  100% { stroke-dashoffset: -792; opacity: 0; }
+}
+
+@keyframes window-lamp {
+  0%, 16%, 100% { fill: #929292; opacity: 0.66; filter: none; }
+  38%, 58% { fill: #fff; opacity: 1; filter: url(#white-glow); }
+  74% { fill: #d9d9d9; opacity: 0.86; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing::before,
+  .landing h1,
+  .house-frame,
+  .house-frame::before,
+  .house-frame::after,
+  .door-knob,
+  .roof-glint,
+  .window-pane {
+    animation: none;
+  }
+
+  .house-frame::before {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .roof-glint {
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+}
