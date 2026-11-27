@@ -1,0 +1,332 @@
+/* The lobby feels like a paper noticeboard inside the same ink-and-paper house. */
+.lobby {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 3.25rem;
+  overflow: hidden;
+  background-color: var(--paper);
+}
+
+.lobby::after {
+  position: absolute;
+  right: 0;
+  bottom: 1.3rem;
+  left: 0;
+  height: 0;
+  border-top: 3px solid var(--ink);
+  content: "";
+}
+
+.lobby-heading {
+  max-width: 48rem;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+}
+
+.lobby-heading h2 {
+  margin: 0.15rem 0 0.4rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.lobby-heading > p:last-child {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: var(--gray-ink);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+}
+
+.lobby-layout,
+.lobby-lower {
+  display: grid;
+  width: min(100%, 1060px);
+  margin-inline: auto;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.lobby-layout {
+  align-items: center;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.5fr);
+}
+
+.profile-frame {
+  width: min(100%, 22rem);
+  margin: 0 auto;
+  padding: 0.75rem;
+  border: 5px solid var(--ink);
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  text-align: center;
+}
+
+.profile-mat {
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  border: 1px solid var(--gray-rule);
+  background: var(--paper);
+}
+
+.frame-label,
+.frame-caption {
+  margin: 0;
+  color: var(--gray-ink);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.profile-mat h3 {
+  margin: 0.65rem 0 0.25rem;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.frame-role {
+  max-width: 15rem;
+  margin: 0.5rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+}
+
+.frame-rule {
+  width: 3rem;
+  margin: 1rem 0 0.65rem;
+  border-top: 2px solid var(--ink);
+}
+
+.profile-frame figcaption {
+  padding-top: 0.55rem;
+  color: var(--gray-ink);
+  font-size: 0.75rem;
+}
+
+.intro-copy {
+  max-width: 48rem;
+  font-size: 1rem;
+}
+
+.intro-copy p {
+  margin: 0 0 0.85rem;
+}
+
+.intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.lobby-lower {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.skills-panel {
+  padding: 1rem 0 1.2rem;
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+}
+
+.skills-panel h3,
+.mailbox h3 {
+  margin: 0.2rem 0 0.9rem;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-list li {
+  padding: 0.3rem 0.55rem;
+  border: 1.5px solid var(--ink);
+  background: var(--white);
+  font-size: 0.87rem;
+  line-height: 1.35;
+}
+
+.mailbox {
+  position: relative;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 4px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+  background: var(--white);
+}
+
+.mailbox-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.mailbox-header .eyebrow {
+  margin: 0;
+}
+
+.noticeboard-pin {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.mailbox h3 {
+  margin-top: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.mail-slot {
+  width: min(100%, 11rem);
+  height: 0.55rem;
+  margin: 0 0 0.75rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.contact-list > div {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: start;
+}
+
+.contact-list dt {
+  font-weight: 750;
+}
+
+.contact-list dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.todo-placeholder {
+  color: var(--gray-ink);
+  font-style: italic;
+}
+
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(100%, 1060px);
+  margin: 1.75rem auto 0;
+}
+
+.walk-button {
+  min-height: 2.85rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--gray-rule);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.walk-button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--gray-rule);
+}
+
+.walk-button--secondary {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.landing.is-entering {
+  animation: house-zoom-through 620ms ease-in both;
+}
+
+.landing.is-entering .front-door {
+  transform: perspective(600px) rotateY(-68deg);
+  animation: none;
+}
+
+.lobby.is-arriving {
+  animation: lobby-fade-in 480ms ease-out both;
+}
+
+@keyframes house-zoom-through {
+  0% { opacity: 1; transform: scale(1); }
+  55% { opacity: 0.85; transform: scale(1.045); }
+  100% { opacity: 0; transform: scale(1.09); }
+}
+
+@keyframes lobby-fade-in {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .lobby-layout,
+  .lobby-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-frame {
+    width: min(100%, 20rem);
+  }
+
+  .intro-copy {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .lobby-lower {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.05rem;
+  }
+
+  .lobby-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .walk-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing.is-entering,
+  .lobby.is-arriving {
+    animation: none;
+  }
+
+  .walk-button {
+    transition: none;
+  }
+}

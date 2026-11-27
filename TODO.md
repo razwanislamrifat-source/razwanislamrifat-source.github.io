@@ -7,11 +7,11 @@
 - [ ] Include a small visible “Skip to projects” link that jumps straight to the corridor.
 
 ## Phase 2 — Lobby introduction
-- [ ] Clicking the door plays a transition (the door swings open, the view zooms in, then fades into the lobby).
-- [ ] Show an intro in a “framed picture on the wall” style with name and role: “Razwan, CSE diploma student, aspiring DevOps engineer.”
-- [ ] Include 3 to 4 short paragraphs about what Razwan does, is learning, and wants in a role.
-- [ ] Include a skills shelf listing Docker, Terraform, Jenkins, SonarQube, Kubernetes (Minikube), AWS (LocalStack), Python, Django, PostgreSQL, GitHub Actions, Linux, and Git.
-- [ ] Include a mailbox- or noticeboard-styled contact area with GitHub `https://github.com/razwanislamrifat-source`, LinkedIn and email clearly marked as TODO placeholders, and a “Walk down the corridor” button.
+- [x] Clicking the door plays a transition (the door swings open, the view zooms in, then fades into the lobby).
+- [x] Show an intro in a “framed picture on the wall” style with name and role: “Razwan, CSE diploma student, aspiring DevOps engineer.”
+- [x] Include 3 to 4 short paragraphs about what Razwan does, is learning, and wants in a role.
+- [x] Include a skills shelf listing Docker, Terraform, Jenkins, SonarQube, Kubernetes (Minikube), AWS (LocalStack), Python, Django, PostgreSQL, GitHub Actions, Linux, and Git.
+- [x] Include a mailbox- or noticeboard-styled contact area with GitHub `https://github.com/razwanislamrifat-source`, LinkedIn and email clearly marked as TODO placeholders, and a “Walk down the corridor” button.
 
 ## Phase 3 — Corridor and project data
 - [ ] Show a long single-floor corridor as a horizontal strip. On desktop visitors scroll sideways or use arrow keys; on mobile they swipe.
