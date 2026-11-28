@@ -179,6 +179,17 @@
   scroll-snap-stop: always;
 }
 
+.door-scene::before {
+  position: absolute;
+  inset: 8% -10% 0;
+  background: radial-gradient(ellipse at 50% 72%, rgba(255, 255, 255, 0.2), rgba(205, 205, 205, 0.08) 38%, transparent 70%);
+  filter: blur(15px);
+  content: "";
+  opacity: 0.58;
+  animation: corridor-lantern 5.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .corridor-stop::after {
   position: absolute;
   z-index: 0;
@@ -207,7 +218,8 @@
   border: 5px solid #dedede;
   border-bottom: 0;
   background: #252525;
-  box-shadow: 0 0 0 2px #090909, 7px 0 0 rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 2px #090909, 7px 0 0 rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 255, 255, 0.08);
+  transition: border-color 220ms ease-out, box-shadow 220ms ease-out;
 }
 
 .door-leaf {
@@ -252,6 +264,7 @@
   border-radius: 50%;
   background: #eee;
   box-shadow: 0 0 0 2px #111;
+  animation: handle-glimmer 3.8s ease-in-out infinite;
 }
 
 .room-plaque {
@@ -290,9 +303,29 @@
   background-color: #414141;
 }
 
+.corridor-stop.is-current .door-scene::before {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 72%, rgba(255, 255, 255, 0.36), rgba(220, 220, 220, 0.15) 40%, transparent 72%);
+}
+
+.corridor-stop.is-current .door-surround {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #090909, 7px 0 0 rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 255, 255, 0.42), 0 0 32px rgba(255, 255, 255, 0.19);
+}
+
 .corridor-stop.is-current .room-plaque {
   background: #fff;
   box-shadow: 0 0 0 2px #fff, 0 4px 18px rgba(255, 255, 255, 0.24);
+}
+
+@keyframes corridor-lantern {
+  0%, 100% { transform: scale(0.92); opacity: 0.48; }
+  50% { transform: scale(1.08); opacity: 0.78; }
+}
+
+@keyframes handle-glimmer {
+  0%, 100% { box-shadow: 0 0 0 2px #111, 0 0 3px rgba(255, 255, 255, 0.28); }
+  50% { box-shadow: 0 0 0 2px #111, 0 0 9px 3px rgba(255, 255, 255, 0.72); }
 }
 
 .corridor-hint {
@@ -350,7 +383,16 @@
     scroll-behavior: auto;
   }
 
+  .door-scene::before,
+  .door-handle {
+    animation: none;
+  }
+
   .door-leaf {
+    transition: none;
+  }
+
+  .door-surround {
     transition: none;
   }
 }
