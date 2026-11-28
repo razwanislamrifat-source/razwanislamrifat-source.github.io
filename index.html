@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="css/house.css">
   <link rel="stylesheet" href="css/lobby.css">
   <link rel="stylesheet" href="css/corridor.css">
+  <link rel="stylesheet" href="css/rooms.css">
   <script src="js/data.js" defer></script>
   <script src="js/corridor.js" defer></script>
+  <script src="js/rooms.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -214,6 +216,10 @@
 
       <div id="corridorTrack" class="corridor-track" role="list" tabindex="0" aria-label="Six project room doors. Use the left and right arrow keys, scroll horizontally, or swipe on a phone." aria-describedby="corridorHint"></div>
       <p class="corridor-hint" id="corridorHint">Scroll sideways or use ← / → on desktop; swipe across the doors on your phone. The floor plan jumps to any room.</p>
+    </section>
+
+    <section id="roomsStage" class="rooms-stage" aria-label="Project rooms" hidden>
+      <div id="roomPanels"></div>
     </section>
   </main>
 </body>

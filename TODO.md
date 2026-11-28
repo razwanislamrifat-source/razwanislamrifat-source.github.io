@@ -21,10 +21,10 @@
 - [x] Store all content in one `js/data.js` file and build the corridor and rooms by looping over that data. The repository base URL is `https://github.com/razwanislamrifat-source/`.
 
 ## Phase 4 — Rooms and transitions
-- [ ] Clicking a door opens that room with a door-swing transition and a room panel.
-- [ ] Each room panel contains project title, one-sentence summary, longer description of the problem/build/learning, technology tags, an honest limitations note, a replaceable screenshot placeholder `<img>` with gray placeholder, “View repo on GitHub” and “Back to corridor” buttons.
-- [ ] Make each room feel like a room using a floor line, back-wall texture, and the displayed project as furniture or a framed item.
-- [ ] Include these six projects and supplied facts without inventing project facts:
+- [x] Clicking a door opens that room with a door-swing transition and a room panel.
+- [x] Each room panel contains project title, one-sentence summary, longer description of the problem/build/learning, technology tags, an honest limitations note, a replaceable screenshot placeholder `<img>` with gray placeholder, “View repo on GitHub” and “Back to corridor” buttons.
+- [x] Make each room feel like a room using a floor line, back-wall texture, and the displayed project as furniture or a framed item.
+- [x] Include these six projects and supplied facts without inventing project facts:
   1. `enterprise-cicd-eks-terraform` — Summary: “A full 9-stage Jenkins CI/CD pipeline.” Tech: Jenkins, SonarQube, Docker, Kubernetes (Minikube), Terraform. Description: builds, scans, containerizes, pushes and deploys an application through nine pipeline stages, including code quality analysis with SonarQube and deployment to Kubernetes. Honest note: runs locally on Minikube; repo name mentions EKS because the Terraform code targets EKS, but the pipeline was demonstrated on Minikube.
   2. `django-rest-taskmanager` — Summary: “A production-style task manager REST API.” Tech: Django REST Framework, JWT authentication, PostgreSQL, Docker, GitHub Actions, Trivy. Description: a REST API with token-based authentication, a PostgreSQL database, containerized with Docker and tested automatically through GitHub Actions CI with security scanning. Honest note: a task summary endpoint is still in progress.
   3. `github-repo-analyzer-with-aws-cicd` — Summary: “A Django app that analyzes GitHub repos with metadata and LLM analysis.” Tech: Django, PostgreSQL, Gemini LLM integration, Docker Compose, LocalStack, Terraform, GitHub Actions (OIDC), Trivy. Description: fetches repo metadata, runs LLM analysis, and includes Terraform infrastructure (VPC, RDS, IAM, ECS Fargate, ALB, Secrets Manager, CloudWatch) with a CI/CD pipeline using OIDC and Trivy scanning. Honest note: LocalStack's free tier does not support ECR push or ECS task registration, so the full deployment is simulated.

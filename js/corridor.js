@@ -32,11 +32,16 @@
     stop.setAttribute("role", "listitem");
     stop.setAttribute("aria-labelledby", `corridor-title-${roomNumber}`);
 
-    const scene = document.createElement("div");
+    const scene = document.createElement("button");
+    scene.type = "button";
     scene.className = "door-scene";
-    scene.setAttribute("aria-hidden", "true");
+    scene.setAttribute("aria-label", `Open ${roomLabel}: ${project.name}`);
+    scene.setAttribute("aria-expanded", "false");
+    scene.setAttribute("aria-controls", `room-${roomNumber}`);
+    scene.dataset.roomId = `room-${roomNumber}`;
     const surround = document.createElement("div");
     surround.className = "door-surround";
+    surround.setAttribute("aria-hidden", "true");
     const leaf = document.createElement("div");
     leaf.className = "door-leaf";
     addText(leaf, "span", "door-number", String(roomNumber).padStart(2, "0"));
