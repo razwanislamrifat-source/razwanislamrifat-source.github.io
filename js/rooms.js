@@ -7,6 +7,20 @@
   const roomContainer = document.querySelector("#roomPanels");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const allProjectsList = document.querySelector("#allProjectsList");
+  if (Array.isArray(projects) && allProjectsList) {
+    projects.forEach((project) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `${repositoryBase}${project.slug}`;
+      link.textContent = project.name;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      item.append(link);
+      allProjectsList.append(item);
+    });
+  }
+
   if (!Array.isArray(projects) || !corridor || !roomStage || !roomContainer) return;
 
   const panels = new Map();

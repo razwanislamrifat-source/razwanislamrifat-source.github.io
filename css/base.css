@@ -6,7 +6,7 @@
   --white: #fff;
   --gray-ink: #555;
   --gray-rule: #999;
-  --focus: #b63c00;
+  --focus: #111;
   --serif: Georgia, "Times New Roman", serif;
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -54,6 +54,29 @@ a:hover {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
   box-shadow: 0 0 0 2px var(--paper);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  transform: translateY(-160%);
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 800;
+  transition: transform 120ms ease-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.landing :focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 2px #080808;
 }
 
 .visually-hidden {

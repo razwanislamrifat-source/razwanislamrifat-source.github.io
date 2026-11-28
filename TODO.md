@@ -33,16 +33,16 @@
   6. `devops-prime-portfolio-razwan` — Summary: “My learning log and roadmap.” Tech: Markdown, Git. Description: a log of Razwan's DevOps learning plan and progress. Honest note: being updated to match current work.
 
 ## Phase 5 — Accessibility, delivery and documentation
-- [ ] Use plain HTML, CSS and vanilla JavaScript only: no frameworks and no build step. The site runs by opening `index.html` and deploys to GitHub Pages as-is.
-- [ ] Use only `cdnjs.cloudflare.com` or Google Fonts for external resources, and only if truly needed; prefer zero dependencies.
-- [ ] Design mobile-first for a 380px-wide phone, then enhance for tablet and desktop with media queries.
-- [ ] Use Flexbox, Grid, CSS custom properties for the black/white palette, and `scroll-snap-type` for the corridor.
-- [ ] Prefer CSS transitions and keyframes; use JavaScript only for state changes (opening doors, switching stages). Respect `prefers-reduced-motion`: skip door animations and switch stages instantly when requested.
-- [ ] Use semantic HTML (`header`, `main`, `section`, `nav`, `button`, `a`), visible focus outlines, full keyboard navigation (Enter to open a door, Escape to leave a room, arrow keys in the corridor), `alt` text on images, `aria-label` on icon-only buttons, and sufficient contrast.
-- [ ] Keep the whole site under 1 MB, use lazy-loaded screenshots, and avoid layout shift.
-- [ ] Do not use storage APIs; keep state in JavaScript variables.
-- [ ] Include SEO basics: proper `<title>`, meta description, Open Graph tags, and favicon.
-- [ ] Include a plain “All projects” list (simple text links to each repo) at the very bottom so a recruiter can always reach the repos in two taps.
-- [ ] Create the requested structure: `index.html`; `css/base.css`, `css/house.css`, `css/lobby.css`, `css/corridor.css`, `css/rooms.css`; `js/data.js`, `js/main.js`, `js/corridor.js`, `js/rooms.js`; `assets/house.svg`, `assets/favicon.svg`; `.gitignore`; `README.md`.
-- [ ] README explains the project, design idea, how to run locally and how it is deployed.
-- [ ] Do not invent facts about projects, jobs, certifications or contact details. Use only supplied data; mark missing LinkedIn URL, email and screenshots clearly as TODO placeholders.
+- [x] Use plain HTML, CSS and vanilla JavaScript only: no frameworks and no build step. The site runs by opening `index.html` and deploys to GitHub Pages as-is.
+- [x] Use only `cdnjs.cloudflare.com` or Google Fonts for external resources, and only if truly needed; prefer zero dependencies.
+- [x] Design mobile-first for a 380px-wide phone, then enhance for tablet and desktop with media queries.
+- [x] Use Flexbox, Grid, CSS custom properties for the black/white palette, and `scroll-snap-type` for the corridor.
+- [x] Prefer CSS transitions and keyframes; use JavaScript only for state changes (opening doors, switching stages). Respect `prefers-reduced-motion`: skip door animations and switch stages instantly when requested.
+- [x] Use semantic HTML (`header`, `main`, `section`, `nav`, `button`, `a`), visible focus outlines, full keyboard navigation (Enter to open a door, Escape to leave a room, arrow keys in the corridor), `alt` text on images, `aria-label` on icon-only buttons, and sufficient contrast.
+- [x] Keep the whole site under 1 MB, use lazy-loaded screenshots, and avoid layout shift.
+- [x] Do not use storage APIs; keep state in JavaScript variables.
+- [x] Include SEO basics: proper `<title>`, meta description, Open Graph tags, and favicon.
+- [x] Include a plain “All projects” list (simple text links to each repo) at the very bottom so a recruiter can always reach the repos in two taps.
+- [x] Create the requested structure: `index.html`; `css/base.css`, `css/house.css`, `css/lobby.css`, `css/corridor.css`, `css/rooms.css`; `js/data.js`, `js/main.js`, `js/corridor.js`, `js/rooms.js`; `assets/house.svg`, `assets/favicon.svg`; `.gitignore`; `README.md`.
+- [x] README explains the project, design idea, how to run locally and how it is deployed.
+- [x] Do not invent facts about projects, jobs, certifications or contact details. Use only supplied data; mark missing LinkedIn URL, email and screenshots clearly as TODO placeholders.
